@@ -1,0 +1,41 @@
+{
+  "name": "Formio CE API",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspaces/formio_api",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/formio_api,type=bind",
+  "forwardPorts": [3333, 3331],
+  "portsAttributes": {
+    "3333": {
+      "label": "App (React + Express)",
+      "onAutoForward": "notify"
+    },
+    "3331": {
+      "label": "Formio CE",
+      "onAutoForward": "silent"
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-typescript-next"
+      ],
+      "settings": {
+        "typescript.tsdk": "node_modules/typescript/lib",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+      }
+    }
+  },
+  "postCreateCommand": "echo 'Dev container ready. Start Formio CE + MongoDB with: ./.devcontainer/up-formio.sh'",
+  "remoteEnv": {
+    "FORMIO_BASE_URL": "http://localhost:3331"
+  }
+}

@@ -1,0 +1,30 @@
+# Run this AFTER the dev container is up:
+#   ./.devcontainer/up-formio.sh
+#
+# Starts MongoDB (for Formio) and Formio Community Edition.
+# Use http://localhost:3331 as baseUrl for React FormioProvider and the API class.
+
+volumes:
+  mongodb_data:
+
+services:
+  mongodb:
+    image: mongo:7
+    ports:
+      - "28018:28018"
+    command: ["mongod", "--port", "28018"]
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
+
+  formio:
+    image: formio/formio:latest
+    ports:
+      - "3331:3331"
+    environment:
+      ROOT_EMAIL: "formio@localhost.com"
+      ROOT_PASSWORD: "formio"
+      NODE_CONFIG: '{"mongo":"mongodb://mongodb:28018/formio-ce","port":3331,"jwt":{"secret":"formio-dev-secret-change-in-production"}}'
+    depends_on:
+      - mongodb
+    restart: unless-stopped
